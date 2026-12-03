@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Dan Finster and the Desert Sage Contributors
+# SPDX-License-Identifier: BSD-4-Clause OR AGPL-3.0-or-later
+use default
+
+schema Temp scope logical:
+    "A room's temperature."
+    room: String key "the room"
+    c: Float mutable "degrees Celsius"
+
+schema Warm scope logical:
+    "A warm room."
+    room: String key "the room"
+
+rule warm:
+    Temp t where t.c > 20.0
+->
+    emit Warm logical room: t.room
+
+schema Fan scope logical:
+    "A fan on."
+    room: String key "the room"
+
+rule fan:
+    Warm w
+->
+    emit Fan logical room: w.room
+
+rule note:
+    Warm w
+->
+    log info "warm: {w.room}"

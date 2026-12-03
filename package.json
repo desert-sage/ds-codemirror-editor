@@ -1,0 +1,64 @@
+{
+  "name": "@ds-lang/codemirror-editor",
+  "version": "1.1.1",
+  "description": "The DS editor kit: a CodeMirror editor for Desert Sage (DS) rulesets, with the DS compiler in the browser for live diagnostics",
+  "license": "BSD-4-Clause OR AGPL-3.0-or-later",
+  "homepage": "https://ds-lang.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/desert-sage/ds-codemirror-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/desert-sage/ds-codemirror-editor/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./compiler-worker": "./src/compiler-worker.mjs",
+    "./lsp-worker": "./src/lsp-worker.mjs",
+    "./lsp-server": "./src/node/ds-lsp.mjs"
+  },
+  "files": [
+    "src/",
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "playwright test",
+    "build": "node build.mjs"
+  },
+  "peerDependencies": {
+    "@ds-lang/ds": "1.1.1",
+    "@ds-lang/tools": "1.1.1"
+  },
+  "peerDependenciesMeta": {
+    "@ds-lang/tools": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "codemirror": "6.0.1",
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.7.1",
+    "@codemirror/language": "6.10.8",
+    "@codemirror/lint": "6.9.7",
+    "@codemirror/state": "6.7.1",
+    "@codemirror/view": "6.43.9",
+    "@lezer/highlight": "1.2.1",
+    "@ds-lang/editor-core": "1.1.1"
+  },
+  "devDependencies": {
+    "@ds-lang/ds": "1.1.1",
+    "@ds-lang/tools": "1.1.1",
+    "@playwright/test": "1.65.1",
+    "esbuild": "0.25.12"
+  }
+}
