@@ -1,6 +1,6 @@
 {
   "name": "@ds-lang/codemirror-editor",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "The DS editor kit: a CodeMirror editor for Desert Sage (DS) rulesets, with the DS compiler in the browser for live diagnostics",
   "license": "BSD-4-Clause OR AGPL-3.0-or-later",
   "homepage": "https://ds-lang.org",
